@@ -3,5 +3,147 @@
   "file": "i_rok_lekarski_niestacjonarny_-_2026_2027_zima_v.02.10.2026.xlsx",
   "sha256": "7133e9b57490413770a37985cdaaf958826a86079e6ba2b24296dc4bd4ddd8a0",
   "downloaded": "2026-10-11",
-  "version": "02.10.2026"
+  "version": "02.10.2026",
+  "subjects": [
+    {
+      "name": "Anatomia i anatomia zintegrowana",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": 26,
+        "Ćw": 99,
+        "S": null,
+        "S-online": null
+      },
+      "size": 18,
+      "unit": "w Zakładzie Anatomii Prawidłowej Człowieka",
+      "address": "ul. Mickiewicza 2A"
+    },
+    {
+      "name": "Histologia Embriologia i Cytofizjologia",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": 13,
+        "Ćw": 39,
+        "S": 6,
+        "S-online": null
+      },
+      "size": 18,
+      "unit": "w Zakładzie Histologii i Embriologii",
+      "address": "ul. Waszyngtona 13"
+    },
+    {
+      "name": "Biofizyka",
+      "note": "seminarium odbywa się w Domu Studenta nr 1 w salach nr 1 (telewizyjna)  lub 2 (cichacz)",
+      "hours": {
+        "W": null,
+        "W-online": 10,
+        "Ćw": 25,
+        "S": 10,
+        "S-online": null
+      },
+      "size": 18,
+      "unit": "w Zakładzie Biofizyki Medycznej",
+      "address": "ul. Mickiewicza 2A"
+    },
+    {
+      "name": "Chemia",
+      "note": "seminarium odbywa się w Domu Studenta nr 1 w sali nr 1 (telewizyjnej)",
+      "hours": {
+        "W": null,
+        "W-online": 8,
+        "Ćw": 20,
+        "S": 2,
+        "S-online": null
+      },
+      "size": 18,
+      "unit": "w Zakładzie Chemii Medycznej",
+      "address": "ul. Mickiewicza 2A"
+    },
+    {
+      "name": "Biochemia",
+      "note": "",
+      "hours": {
+        "W": 26,
+        "W-online": null,
+        "Ćw": 41,
+        "S": null,
+        "S-online": 12
+      },
+      "size": 18,
+      "unit": "w Zakładzie Biochemii Lekarskiej",
+      "address": "ul. Mickiewicza 2C"
+    },
+    {
+      "name": "Technologie informacyjne",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": null,
+        "Ćw": 30,
+        "S": null,
+        "S-online": null
+      },
+      "size": 18,
+      "unit": "w Zakładzie Biostatystyki i Informatyki Medycznej",
+      "address": "ul. Żelazna 39A"
+    },
+    {
+      "name": "Język angielski",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": null,
+        "Ćw": 26,
+        "S": null,
+        "S-online": null
+      },
+      "size": 18,
+      "unit": "w Studium Języków Obcych",
+      "address": "ul. Mickiewicza 2C"
+    },
+    {
+      "name": "Podstawy medycyny prewencyjnej z elementami telemedycyny",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": null,
+        "Ćw": null,
+        "S": 18,
+        "S-online": null
+      },
+      "size": null,
+      "unit": "w Centrum Dydaktyczno-Egzaminacyjnym Abecadło Medycyny",
+      "address": "ul. Szpitalna 37"
+    },
+    {
+      "name": "BHP",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": 4,
+        "Ćw": null,
+        "S": null,
+        "S-online": null
+      },
+      "size": null,
+      "unit": "Zakład Higieny, Epidemiologii i Zaburzeń Metabolicznych",
+      "address": "ul. Mickiewicza 2C"
+    },
+    {
+      "name": "Wychowanie fizyczne",
+      "note": "",
+      "hours": {
+        "W": null,
+        "W-online": null,
+        "Ćw": 30,
+        "S": null,
+        "S-online": null
+      },
+      "size": 36,
+      "unit": "Studium Wychowania Fizycznego - Hala sportowa UMB",
+      "address": "ul. Wołodyjowskiego 1"
+    }
+  ]
 }

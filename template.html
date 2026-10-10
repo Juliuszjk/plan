@@ -85,6 +85,39 @@ h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
 .cl .k.NOWE{color:var(--ok)} .cl .k.ODWOŁANE{color:var(--x-bd)}
 .cl .d{grid-column:2;font:.72rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
 .none{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 .9rem var(--f-body);background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:8px 14px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:hover{color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[hidden]{display:none!important}
+.tab{display:flex;flex-direction:column;gap:14px}
+.subj-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.subj{border-collapse:collapse;width:100%;font-size:.85rem}
+.subj th{background:var(--head);color:var(--head-ink);font-weight:600;font-size:.75rem;padding:8px 8px;text-align:center;white-space:nowrap}
+.subj th:first-child,.subj th:last-child{text-align:left}
+.subj td{border-top:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.subj td.n{text-align:center;font:500 .85rem var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.subj td.n.z{color:var(--line)}
+.subj td.tot{font-weight:700}
+.subj .nm{font-weight:600}
+.subj .nt,.subj .ad{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.subj .ad a{color:var(--accent)}
+.subj tfoot td{font-weight:700;background:var(--bg)}
+.subj .lbl{display:none}
+.subj-note{color:var(--muted);font-size:.8rem}
+@media (max-width:700px){
+  .subj thead{display:none}
+  .subj,.subj tbody,.subj tfoot,.subj tr,.subj td{display:block}
+  .subj tr{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px}
+  .subj td{border:0;padding:0}
+  .subj td:first-child,.subj td:last-child{flex:1 0 100%}
+  .subj td.n{font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+  .subj td.n.z{display:none}
+  .subj .lbl{display:inline;color:var(--muted);font-family:var(--f-body);margin-right:4px}
+  .subj tfoot tr{background:var(--bg)}
+  .subj tfoot td:last-child{display:none}
+}
 @media (prefers-reduced-motion:no-preference){.ev{transition:transform .12s}.ev:hover{transform:scale(1.015);z-index:2}}
 </style>
 
@@ -102,6 +135,11 @@ h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
       <button id="todayBtn">Dziś</button>
     </div>
   </header>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-plan" aria-controls="tab-plan" aria-selected="true">Plan tygodnia</button>
+    <button role="tab" id="t-przedmioty" aria-controls="tab-przedmioty" aria-selected="false">Przedmioty</button>
+  </div>
+  <section class="tab" id="tab-plan" role="tabpanel" aria-labelledby="t-plan">
   <div class="weeks" id="weeks" aria-label="Wybór tygodnia"></div>
   <div class="scroller"><div class="grid" id="grid"></div></div>
   <div class="legend">
@@ -114,6 +152,11 @@ h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
   <section class="changes" aria-labelledby="hTitle">
     <h2 id="hTitle">Historia zmian</h2>
     <ol class="hist" id="hist"></ol>
+  </section>
+  </section>
+  <section class="tab" id="tab-przedmioty" role="tabpanel" aria-labelledby="t-przedmioty" hidden>
+    <div class="subj-wrap"><table class="subj" id="subj"></table></div>
+    <div class="subj-note">Liczba godzin w semestrze dla całego roku, wg tabeli z pliku uczelni. „Os. w grupie” to liczebność grupy ćwiczeniowej.</div>
   </section>
 </div>
 
@@ -199,9 +242,32 @@ const HISTORY = __HISTORY__;
     return `<li>${head}${body}</li>`;
   }).join("") : `<li class="none">Brak zapisanych zmian.</li>`;
 }
+{
+  const S=META.subjects||[], cols=["W","W-online","Ćw","S","S-online"];
+  const sum=s=>cols.reduce((a,c)=>a+(s.hours[c]||0),0);
+  const cell=(v,lab,cls="")=>`<td class="n${v?"":" z"}${cls}"><span class="lbl">${lab}</span>${v??"–"}</td>`;
+  const maps=a=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a+", Białystok")}`;
+  document.getElementById("subj").innerHTML = S.length ? `<thead><tr><th>Przedmiot</th>${cols.map(c=>`<th>${c}</th>`).join("")}<th>Razem</th><th>Os. w grupie</th><th>Gdzie</th></tr></thead>
+  <tbody>${S.map(s=>`<tr><td><span class="nm">${esc(s.name)}</span>${s.note?`<span class="nt">${esc(s.note)}</span>`:""}</td>
+    ${cols.map(c=>cell(s.hours[c],c)).join("")}${cell(sum(s),"razem"," tot")}${cell(s.size,"os. w grupie")}
+    <td>${esc(s.unit)}${s.address?`<span class="ad"><a href="${maps(s.address)}">${esc(s.address)}</a></span>`:""}</td></tr>`).join("")}</tbody>
+  <tfoot><tr><td>Razem</td>${cols.map(c=>cell(S.reduce((a,s)=>a+(s.hours[c]||0),0),c)).join("")}${cell(S.reduce((a,s)=>a+sum(s),0),"razem"," tot")}<td class="n z"></td><td></td></tr></tfoot>`
+  : `<tbody><tr><td>Brak tabeli przedmiotów w pliku.</td></tr></tbody>`;
+}
+function tab(name){
+  for(const t of ["plan","przedmioty"]){
+    document.getElementById("tab-"+t).hidden = t!==name;
+    document.getElementById("t-"+t).setAttribute("aria-selected", t===name);
+  }
+  document.querySelector(".nav").hidden = name!=="plan";
+  try{history.replaceState(null,"",name==="plan"?location.pathname:"#przedmioty")}catch(e){}
+}
+document.getElementById("t-plan").onclick=()=>tab("plan");
+document.getElementById("t-przedmioty").onclick=()=>tab("przedmioty");
+if(location.hash==="#przedmioty") tab("przedmioty");
 document.getElementById("prev").onclick=()=>cur>0&&show(cur-1);
 document.getElementById("next").onclick=()=>cur<DATA.length-1&&show(cur+1);
 document.getElementById("todayBtn").onclick=()=>show(nowWeek);
-document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"&&cur>0)show(cur-1);if(e.key==="ArrowRight"&&cur<DATA.length-1)show(cur+1)});
+document.addEventListener("keydown",e=>{if(document.getElementById("tab-plan").hidden)return;if(e.key==="ArrowLeft"&&cur>0)show(cur-1);if(e.key==="ArrowRight"&&cur<DATA.length-1)show(cur+1)});
 show(cur);
 </script>

@@ -54,8 +54,38 @@ def minutes(label):
     return int(h) * 60 + int(m)
 
 
-def parse(path):
-    ws = openpyxl.load_workbook(path).active
+def parse_subjects(ws):
+    """Tabelka u góry arkusza: przedmioty, liczba godzin, liczebność grup, gdzie się odbywają."""
+    head = next((c for row in ws.iter_rows(max_row=40) for c in row
+                 if str(c.value or "").strip().lower() == "liczba godzin"), None)
+    if head is None:
+        return []
+    labels = {}
+    for r in (head.row, head.row + 1):
+        for c in ws[r]:
+            v = str(c.value or "").strip().lower()
+            if v:
+                labels[v] = c.column
+    hours = [("W", "w"), ("W-online", "w-online"), ("Ćw", "ćw"), ("S", "s"), ("S-online", "s-online")]
+    size_col = next((c for k, c in labels.items() if k.startswith("liczeb")), None)
+    where_col = next((c for k, c in labels.items() if k.startswith("jednostka")), None)
+    subjects = []
+    r = head.row + 2
+    while str(ws.cell(r, 2).value or "").strip():
+        name, _, note = str(ws.cell(r, 2).value).strip().partition(" - ")
+        where = str(ws.cell(r, where_col).value or "").strip() if where_col else ""
+        where = re.sub(r"\s+", " ", re.sub(r"^Zajęcia odbywają się\s+", "", where))
+        m = re.match(r"(.*?)\s+[–-]\s+(ul\..*)$", where)
+        unit, address = (m[1], m[2]) if m else (where, "")
+        num = lambda c: ws.cell(r, c).value if c and isinstance(ws.cell(r, c).value, (int, float)) else None
+        subjects.append({"name": name.strip(), "note": note.strip(),
+                         "hours": {lab: num(labels.get(key)) for lab, key in hours},
+                         "size": num(size_col), "unit": unit.strip(), "address": address.strip()})
+        r += 1
+    return subjects
+
+
+def parse(ws):
     merged = {}
     for m in ws.merged_cells.ranges:
         for r in range(m.min_row, m.max_row + 1):
@@ -202,7 +232,8 @@ def main():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     old = json.loads(SCHEDULE.read_text()) if SCHEDULE.exists() else None
     if "--offline" in sys.argv:
-        data = parse(XLSX)
+        ws = openpyxl.load_workbook(XLSX).active
+        data = parse(ws)
     else:
         url = find_latest_url()
         blob = http_get(url)
@@ -210,7 +241,8 @@ def main():
         if sha == meta.get("sha256") and not force:
             print("Bez zmian:", url)
             return
-        data = parse(io.BytesIO(blob))  # najpierw parsowanie – przy błędzie nic nie nadpisujemy
+        ws = openpyxl.load_workbook(io.BytesIO(blob)).active
+        data = parse(ws)  # najpierw parsowanie – przy błędzie nic nie nadpisujemy
         if sha != meta.get("sha256"):
             meta = {"url": url, "file": urllib.parse.unquote(url.rsplit("/", 1)[-1]), "sha256": sha,
                     "downloaded": dt.date.today().isoformat()}
@@ -220,6 +252,7 @@ def main():
                                "first": old is None, "changes": diff(old, data) if old else []})
             XLSX.parent.mkdir(exist_ok=True)
             XLSX.write_bytes(blob)
+    meta["subjects"] = parse_subjects(ws)
     META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
     HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n")
     SCHEDULE.write_text(json.dumps(data, ensure_ascii=False) + "\n")

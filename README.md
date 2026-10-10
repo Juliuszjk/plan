@@ -8,6 +8,7 @@ GitHub Actions 4 razy dziennie sprawdza [harmonogramy na stronie UMB](https://ww
 pobiera najnowszy plik `i_rok_lekarski_niestacjonarny_*.xlsx` i, jeśli się zmienił, przebudowuje `docs/index.html`.
 Przy każdej nowej wersji skrypt porównuje plan z poprzednim (`data/schedule.json`) i dopisuje listę zmian
 (przeniesione, zmiana godzin, nowe, odwołane, zmiana szczegółów) do `data/history.json`. Lista jest na dole strony.
+Zakładka **Przedmioty** pokazuje tabelkę z góry arkusza (liczba godzin, liczebność grup, gdzie się odbywają zajęcia).
 
 Ręczne uruchomienie: zakładka **Actions → Aktualizacja planu → Run workflow**.
 
