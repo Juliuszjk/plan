@@ -1,0 +1,177 @@
+<title>Plan zajęć – grupa 4</title>
+<meta name="description" content="Plan zajęć grupy 4 – I rok lekarski niestacjonarny UMB, zima 2026/2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: kolumny Pn–Pt, oś czasu 15-min z liniami godzinowymi, bloki pozycjonowane absolutnie */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2433; --muted:#667085; --line:#e3e6ec; --line-soft:#f0f2f5;
+  --head:#3b4466; --head-ink:#ffffff; --accent:#3b5bdb;
+  --w-bg:#fff6d6; --w-bd:#e2c35b;      /* wykład */
+  --c-bg:#ffffff; --c-bd:#b9c0cc;      /* ćwiczenia */
+  --s-bg:#e7f0ff; --s-bd:#7ea3e6;      /* seminarium */
+  --x-bg:#ffe8e6; --x-bd:#d9534f;      /* kolokwium */
+  --off-bg:#eceef2; --today:#eef2ff;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --panel:#1a1e27; --ink:#e6e9f0; --muted:#98a1b3; --line:#2c3240; --line-soft:#212632;
+  --head:#2b3352; --head-ink:#e6e9f0; --accent:#8da2fb;
+  --w-bg:#3a3218; --w-bd:#a88a2c; --c-bg:#222734; --c-bd:#4a5265; --s-bg:#1c2b47; --s-bd:#4f74b8;
+  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --panel:#1a1e27; --ink:#e6e9f0; --muted:#98a1b3; --line:#2c3240; --line-soft:#212632;
+  --head:#2b3352; --head-ink:#e6e9f0; --accent:#8da2fb;
+  --w-bg:#3a3218; --w-bd:#a88a2c; --c-bg:#222734; --c-bd:#4a5265; --s-bg:#1c2b47; --s-bd:#4f74b8;
+  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; color-scheme:dark}
+html{color-scheme:light}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:20px 40px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
+.sub{color:var(--muted);font-size:.85rem;margin-top:2px}
+.sub a{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav button:focus-visible,.weeks button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wk{font-weight:700;min-width:15ch;text-align:center;font-variant-numeric:tabular-nums}
+.wk small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.weeks{display:flex;gap:4px;flex-wrap:wrap}
+.weeks button{font:600 .75rem var(--f-mono);width:30px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.weeks button.on{background:var(--head);border-color:var(--head);color:var(--head-ink)}
+.weeks button.now:not(.on){border-color:var(--accent);color:var(--accent)}
+.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.grid{display:grid;grid-template-columns:52px repeat(5,minmax(118px,1fr));min-width:660px}
+.dh{background:var(--head);color:var(--head-ink);text-align:center;padding:8px 4px;font-weight:600;border-left:1px solid rgba(255,255,255,.15)}
+.dh small{display:block;font:400 .72rem var(--f-mono);opacity:.75}
+.dh.today{box-shadow:inset 0 -3px 0 var(--accent)}
+.corner{background:var(--head)}
+.times{position:relative;background:var(--bg);border-right:1px solid var(--line)}
+.times span{position:absolute;right:6px;font:.72rem var(--f-mono);color:var(--muted);transform:translateY(-50%)}
+.col{position:relative;border-left:1px solid var(--line);
+  background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour)),
+                   repeating-linear-gradient(to bottom,var(--line-soft) 0 1px,transparent 1px var(--q));}
+.col.today{background-color:var(--today)}
+.ev{position:absolute;left:4px;right:4px;border:1px solid var(--c-bd);background:var(--c-bg);border-radius:4px;padding:3px 6px;overflow:hidden;display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.ev.W{background:var(--w-bg);border-color:var(--w-bd)}
+.ev.S{background:var(--s-bg);border-color:var(--s-bd)}
+.ev.X{background:var(--x-bg);border-color:var(--x-bd);border-width:2px}
+.ev.off{background:repeating-linear-gradient(135deg,var(--off-bg) 0 8px,transparent 8px 16px);border-style:dashed;border-color:var(--c-bd);align-items:center;justify-content:center;text-align:center;color:var(--muted)}
+.ev .meta{font:.66rem var(--f-mono);color:var(--muted);display:flex;gap:4px;flex-wrap:wrap}
+.ev .tag{font-weight:600;letter-spacing:.03em}
+.ev .name{font-weight:600;font-size:.8rem;text-align:center;margin:auto 0;text-wrap:balance}
+.ev .room{font-size:.7rem;color:var(--muted);text-align:center}
+.ev.short .name{margin:0;text-align:left;font-size:.72rem}
+.ev.short .room{display:none}
+.pill{font:600 .6rem var(--f-mono);padding:0 4px;border-radius:3px;border:1px solid currentColor;letter-spacing:.04em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.8rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid;vertical-align:-3px;margin-right:5px}
+.empty{grid-column:2/-1;padding:40px;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.ev{transition:transform .12s}.ev:hover{transform:scale(1.015);z-index:2}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Plan zajęć · grupa 4</h1>
+      <div class="sub">I rok lekarski niestacjonarny · zajęcia wspólne + grupa 4</div>
+      <div class="sub" id="src"></div>
+    </div>
+    <div class="nav">
+      <button id="prev" aria-label="Poprzedni tydzień">←</button>
+      <div class="wk" id="wkLabel"></div>
+      <button id="next" aria-label="Następny tydzień">→</button>
+      <button id="todayBtn">Dziś</button>
+    </div>
+  </header>
+  <div class="weeks" id="weeks" aria-label="Wybór tygodnia"></div>
+  <div class="scroller"><div class="grid" id="grid"></div></div>
+  <div class="legend">
+    <span><i style="background:var(--w-bg);border-color:var(--w-bd)"></i>Wykład</span>
+    <span><i style="background:var(--c-bg);border-color:var(--c-bd)"></i>Ćwiczenia</span>
+    <span><i style="background:var(--s-bg);border-color:var(--s-bd)"></i>Seminarium</span>
+    <span><i style="background:var(--x-bg);border-color:var(--x-bd)"></i>Kolokwium</span>
+    <span><span class="pill">WSP</span> wspólne dla całego roku</span>
+  </div>
+</div>
+
+<script>
+const DATA = __DATA__;
+const META = __META__;
+{const el=document.getElementById("src");const d=META.downloaded?META.downloaded.split("-").reverse().join(".") :"";el.innerHTML=`Wersja planu z uczelni: <b>${META.version||"?"}</b>${d?` · pobrano ${d}`:""}${META.url?` · <a href="${META.url}">oryginalny plik .xlsx</a>`:""}`;}
+const DAYS=["Poniedziałek","Wtorek","Środa","Czwartek","Piątek","Sobota","Niedziela"];
+const START=7*60+30, END=20*60, PX=1.25; // px na minutę
+const fmt=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function parse(e){
+  let t=e.t, type="C", tag="ĆW";
+  const m=t.match(/^\((W|Ćw|S)\)\s*/);
+  if(m){type={W:"W","Ćw":"C",S:"S"}[m[1]];tag={W:"WYK",C:"ĆW",S:"SEM"}[type];t=t.slice(m[0].length)}
+  else if(/Wychowanie/i.test(t)){tag="WF"}
+  else{type="O";tag=""}
+  let s=e.s,en=e.e;
+  const tm=t.match(/\s*-\s*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
+  if(tm){s=+tm[1]*60+ +tm[2];en=+tm[3]*60+ +tm[4];t=t.replace(tm[0],"")}
+  const online=/-\s*ONLINE/i.test(t); t=t.replace(/\s*-\s*ONLINE/i,"");
+  const kol=/KOLOKWIUM/i.test(t); t=t.replace(/\s*-\s*KOLOKWIUM/i,"");
+  t=t.replace(/\s*-\s*wykład/i,"");
+  let room="";
+  const rm=t.match(/\s*-\s*((?:Sala|sala|Abecadło).*)$/);
+  if(rm){room=rm[1];t=t.slice(0,rm.index)}
+  const off=/Dzień wolny/i.test(t);
+  return {name:t.trim(),room,type,tag,online,kol,off,s,e:en,common:e.common};
+}
+
+const LAST=DATA[0].days.length-1;
+const todayISO=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`})();
+function currentWeek(){
+  for(let i=0;i<DATA.length;i++){ if(DATA[i].days[LAST].date>=todayISO) return i; }
+  return DATA.length-1;
+}
+const plDate=iso=>{const [y,m,d]=iso.split("-");return `${+d}.${m}`};
+let cur=currentWeek(); const nowWeek=cur;
+try{const s=localStorage.getItem("g4week");if(s!==null&&+s>=0&&+s<DATA.length)cur=+s}catch(e){}
+
+const weeksEl=document.getElementById("weeks");
+DATA.forEach((w,i)=>{const b=document.createElement("button");b.textContent=w.n;b.title=`Tydzień ${w.n}: ${plDate(w.days[0].date)}–${plDate(w.days[w.days.length-1].date)}`;b.onclick=()=>show(i);weeksEl.appendChild(b)});
+
+function show(i){
+  cur=i; try{localStorage.setItem("g4week",i)}catch(e){}
+  const w=DATA[i], H=(END-START)*PX;
+  document.getElementById("wkLabel").innerHTML=`Tydzień ${w.n}<small>${plDate(w.days[0].date)} – ${plDate(w.days[w.days.length-1].date)}.${w.days[w.days.length-1].date.slice(0,4)}</small>`;
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===DATA.length-1;
+  [...weeksEl.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("now",j===nowWeek)});
+  const g=document.getElementById("grid");
+  g.style.gridTemplateColumns=`52px repeat(${w.days.length},minmax(118px,1fr))`; g.style.setProperty("--hour",`${60*PX}px`); g.style.setProperty("--q",`${15*PX}px`);
+  let h=`<div class="corner"></div>`;
+  w.days.forEach((d,k)=>h+=`<div class="dh${d.date===todayISO?" today":""}">${DAYS[k]}<small>${plDate(d.date)}</small></div>`);
+  let t=`<div class="times" style="height:${H}px">`;
+  for(let m=8*60;m<END;m+=60) t+=`<span style="top:${(m-START)*PX}px">${fmt(m)}</span>`;
+  h+=t+`</div>`;
+  w.days.forEach(d=>{
+    let c=`<div class="col${d.date===todayISO?" today":""}" style="height:${H}px;background-position:0 ${30*PX}px,0 0">`;
+    d.ev.map(parse).forEach(e=>{
+      const top=(Math.max(e.s,START)-START)*PX, ht=(Math.min(e.e,END)-Math.max(e.s,START))*PX-2;
+      const cls=["ev",e.off?"off":e.kol?"X":e.type, ht<44?"short":""].join(" ");
+      const title=`${fmt(e.s)}–${fmt(e.e)} ${e.name}${e.room?" ("+e.room+")":""}${e.online?" · ONLINE":""}${e.common?" · wspólne":" · grupa 4"}`;
+      if(e.off){c+=`<div class="${cls}" style="top:${top}px;height:${ht}px" title="${esc(title)}"><span class="name">${esc(e.name)}</span></div>`;return}
+      c+=`<div class="${cls}" style="top:${top}px;height:${ht}px" title="${esc(title)}">
+        <div class="meta"><span>${fmt(e.s)}–${fmt(e.e)}</span>${e.tag?`<span class="tag">${e.tag}</span>`:""}${e.online?`<span class="pill">ONLINE</span>`:""}${e.kol?`<span class="pill">KOLOKWIUM</span>`:""}${e.common?`<span class="pill">WSP</span>`:""}</div>
+        <div class="name">${esc(e.name)}</div>${e.room?`<div class="room">${esc(e.room)}</div>`:""}</div>`;
+    });
+    c+=`</div>`; h+=c;
+  });
+  if(w.days.every(d=>!d.ev.length)) h+=`<div class="empty">Brak zajęć dla grupy 4 w tym tygodniu</div>`;
+  g.innerHTML=h;
+}
+document.getElementById("prev").onclick=()=>cur>0&&show(cur-1);
+document.getElementById("next").onclick=()=>cur<DATA.length-1&&show(cur+1);
+document.getElementById("todayBtn").onclick=()=>show(nowWeek);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"&&cur>0)show(cur-1);if(e.key==="ArrowRight"&&cur<DATA.length-1)show(cur+1)});
+show(cur);
+</script>

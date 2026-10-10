@@ -1,0 +1,49 @@
+name: Aktualizacja planu
+
+on:
+  schedule:
+    - cron: "17 4,10,16,20 * * *"   # 4x dziennie (UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.py, template.html]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Pobierz plan i zbuduj stronę
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then python build.py --offline; else python build.py; fi
+
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Plan: wersja $(python -c 'import json;print(json.load(open("data/meta.json"))["version"])')"
+            git push
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $((40*24*3600)) ]; then
+            # GitHub wyłącza harmonogram po 60 dniach bez aktywności w repo
+            git commit --allow-empty -m "keepalive"
+            git push
+          fi
