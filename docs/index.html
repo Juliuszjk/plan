@@ -16,7 +16,7 @@
   --c-bg:#ffffff; --c-bd:#b9c0cc;      /* ćwiczenia */
   --s-bg:#e7f0ff; --s-bd:#7ea3e6;      /* seminarium */
   --x-bg:#ffe8e6; --x-bd:#d9534f;      /* kolokwium */
-  --off-bg:#eceef2; --today:#eef2ff;
+  --off-bg:#eceef2; --today:#eef2ff; --ok:#2b8a3e; --warn:#a86b00; --mv:#6741d9;
   --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
@@ -24,12 +24,12 @@
   --bg:#12151c; --panel:#1a1e27; --ink:#e6e9f0; --muted:#98a1b3; --line:#2c3240; --line-soft:#212632;
   --head:#2b3352; --head-ink:#e6e9f0; --accent:#8da2fb;
   --w-bg:#3a3218; --w-bd:#a88a2c; --c-bg:#222734; --c-bd:#4a5265; --s-bg:#1c2b47; --s-bd:#4f74b8;
-  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; color-scheme:dark}}
+  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; --ok:#69db7c; --warn:#f0b43c; --mv:#b197fc; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12151c; --panel:#1a1e27; --ink:#e6e9f0; --muted:#98a1b3; --line:#2c3240; --line-soft:#212632;
   --head:#2b3352; --head-ink:#e6e9f0; --accent:#8da2fb;
   --w-bg:#3a3218; --w-bd:#a88a2c; --c-bg:#222734; --c-bd:#4a5265; --s-bg:#1c2b47; --s-bd:#4f74b8;
-  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; color-scheme:dark}
+  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; --ok:#69db7c; --warn:#f0b43c; --mv:#b197fc; color-scheme:dark}
 html{color-scheme:light}
 body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:20px 40px;display:flex;flex-direction:column;gap:14px}
@@ -75,6 +75,21 @@ h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
 .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.8rem}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid;vertical-align:-3px;margin-right:5px}
 .empty{grid-column:2/-1;padding:40px;text-align:center;color:var(--muted)}
+.changes{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.changes h2{margin:0;font-size:1.05rem}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.hist>li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.hh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.hh b{font:600 .9rem var(--f-mono);font-variant-numeric:tabular-nums}
+.hh span,.hh a{font-size:.82rem;color:var(--muted)}
+.hh a{color:var(--accent)}
+.cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cl li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.cl .k{font:600 .62rem var(--f-mono);letter-spacing:.05em;padding:1px 6px;border-radius:3px;border:1px solid currentColor;text-align:center;width:15ch;box-sizing:border-box}
+.cl .k.PRZENIESIONE{color:var(--mv)} .cl .k.GODZINY{color:var(--warn)} .cl .k.ZMIANA{color:var(--accent)}
+.cl .k.NOWE{color:var(--ok)} .cl .k.ODWOŁANE{color:var(--x-bd)}
+.cl .d{grid-column:2;font:.72rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+.none{color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:no-preference){.ev{transition:transform .12s}.ev:hover{transform:scale(1.015);z-index:2}}
 </style>
 
@@ -103,6 +118,10 @@ h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
     <span><i style="background:var(--x-bg);border-color:var(--x-bd)"></i>Kolokwium</span>
     <span><span class="pill">WSP</span> wspólne dla całego roku</span>
   </div>
+  <section class="changes" aria-labelledby="hTitle">
+    <h2 id="hTitle">Historia zmian</h2>
+    <ol class="hist" id="hist"></ol>
+  </section>
 </div>
 
 <script>
@@ -175,6 +194,17 @@ function show(i){
   });
   if(w.days.every(d=>!d.ev.length)) h+=`<div class="empty">Brak zajęć dla grupy 4 w tym tygodniu</div>`;
   g.innerHTML=h;
+}
+const HISTORY = [{"date": "2026-10-11", "version": "02.10.2026", "url": "https://www.umb.edu.pl/photo/pliki/Dziekanat-WL/magda/2026-2027_zima/i_rok_lekarski_niestacjonarny_-_2026_2027_zima_v.02.10.2026.xlsx", "first": true, "changes": []}];
+{
+  const pl=iso=>iso.split("-").reverse().join(".");
+  document.getElementById("hist").innerHTML = HISTORY.length ? HISTORY.map(h=>{
+    const head=`<div class="hh"><b>${pl(h.date)}</b><span>${h.first?"pierwsza wersja planu na stronie":"aktualizacja planu"} · wersja z ${esc(h.version)}</span><a href="${esc(h.url)}">oryginał (.xlsx)</a></div>`;
+    const body = h.first ? "" : h.changes.length
+      ? `<ul class="cl">${h.changes.map(c=>`<li><span class="k ${c.kind}">${c.kind}</span><span><b>${esc(c.subject)}</b> · ${esc(c.what)}</span><span class="d">${c.dates.map(esc).join(", ")}</span></li>`).join("")}</ul>`
+      : `<div class="none">Nowa wersja pliku, ale bez zmian dla grupy 4 i zajęć wspólnych.</div>`;
+    return `<li>${head}${body}</li>`;
+  }).join("") : `<li class="none">Brak zapisanych zmian.</li>`;
 }
 document.getElementById("prev").onclick=()=>cur>0&&show(cur-1);
 document.getElementById("next").onclick=()=>cur<DATA.length-1&&show(cur+1);

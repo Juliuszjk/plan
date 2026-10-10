@@ -6,6 +6,9 @@ I rok lekarski niestacjonarny UMB, semestr zimowy 2026/2027: zajęcia wspólne +
 
 GitHub Actions 4 razy dziennie sprawdza [harmonogramy na stronie UMB](https://www.umb.edu.pl/s,160/Harmonogramy_zajec),
 pobiera najnowszy plik `i_rok_lekarski_niestacjonarny_*.xlsx` i, jeśli się zmienił, przebudowuje `docs/index.html`.
+Przy każdej nowej wersji skrypt porównuje plan z poprzednim (`data/schedule.json`) i dopisuje listę zmian
+(przeniesione, zmiana godzin, nowe, odwołane, zmiana szczegółów) do `data/history.json`. Lista jest na dole strony.
+
 Ręczne uruchomienie: zakładka **Actions → Aktualizacja planu → Run workflow**.
 
 Lokalnie:

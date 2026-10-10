@@ -7,6 +7,7 @@ Użycie: python build.py [--force] [--offline]
 """
 import datetime as dt
 import hashlib
+import io
 import json
 import re
 import sys
@@ -24,6 +25,8 @@ LINK_RE = re.compile(r'href="([^"]*/i_rok_lekarski_niestacjonarny[^"]*\.xlsx)"',
 ROOT = Path(__file__).resolve().parent
 XLSX = ROOT / "data" / "plan.xlsx"
 META = ROOT / "data" / "meta.json"
+HISTORY = ROOT / "data" / "history.json"
+SCHEDULE = ROOT / "data" / "schedule.json"
 OUT = ROOT / "docs" / "index.html"
 UA = {"User-Agent": "Mozilla/5.0 (plan-grupa4 updater)"}
 
@@ -108,33 +111,123 @@ def parse(path):
     return data
 
 
+TYPES = {"W": "wykład", "Ćw": "ćw.", "S": "sem."}
+WEEKDAYS = ["pon", "wt", "śr", "czw", "pt", "sob", "nd"]
+WEEKDAYS_FULL = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]
+
+
+def describe(text):
+    """Rozbija tekst komórki na (rodzaj, przedmiot, szczegóły) – jak parse() w template.html."""
+    t = text
+    m = re.match(r"^\((W|Ćw|S)\)\s*", t)
+    kind = TYPES[m[1]] if m else ""
+    t = t[m.end():] if m else t
+    t = re.sub(r"\s*-\s*\d{1,2}\.\d{2}\s*-\s*\d{1,2}\.\d{2}", "", t)
+    details = []
+    if re.search(r"-\s*ONLINE", t, re.I):
+        details.append("online")
+    if re.search(r"KOLOKWIUM", t, re.I):
+        details.append("kolokwium")
+    t = re.sub(r"\s*-\s*(ONLINE|KOLOKWIUM|wykład)", "", t, flags=re.I)
+    room = re.search(r"\s*-\s*((?:Sala|Abecadło).*)$", t, re.I)
+    if room:
+        details.append(room[1].strip())
+        t = t[:room.start()]
+    return kind, t.strip(), details
+
+
+def hm(m):
+    return f"{m // 60}:{m % 60:02d}"
+
+
+def flatten(data):
+    return [(d["date"], e["s"], e["e"], e["t"]) for w in data for d in w["days"] for e in d["ev"]]
+
+
+def diff(old, new):
+    """Lista zmian (dla grupy 4 + wspólnych) między dwiema wersjami planu."""
+    from collections import Counter, defaultdict
+    a, b = Counter(flatten(old)), Counter(flatten(new))
+    removed = sorted((a - b).elements())
+    added = sorted((b - a).elements())
+    day = lambda iso: dt.date.fromisoformat(iso)
+    key = lambda ev: describe(ev[3])[:2]
+    label = lambda ev: (lambda k, n, _: f"{n} ({k})" if k else n)(*describe(ev[3]))
+    slot = lambda ev: f"{WEEKDAYS_FULL[day(ev[0]).weekday()]} {hm(ev[1])}–{hm(ev[2])}"
+    ddmm = lambda iso: day(iso).strftime("%d.%m")
+
+    groups = defaultdict(list)  # (rodzaj, przedmiot, opis) -> daty
+    # 1) para usunięte/dodane tego samego przedmiotu: przeniesienie lub zmiana godzin/szczegółów
+    for r in list(removed):
+        cands = [x for x in added if key(x) == key(r) and abs((day(x[0]) - day(r[0])).days) <= 14]
+        if not cands:
+            continue
+        x = min(cands, key=lambda x: (abs((day(x[0]) - day(r[0])).days), abs(x[1] - r[1])))
+        removed.remove(r)
+        added.remove(x)
+        before, after = set(describe(r[3])[2]), set(describe(x[3])[2])
+        extra = ", ".join([f"teraz: {d}" for d in sorted(after - before)] +
+                          [f"już nie: {d}" for d in sorted(before - after)])
+        if (r[0], r[1], r[2]) == (x[0], x[1], x[2]):
+            groups[("ZMIANA", label(x), f"{slot(x)} · {extra}")].append(ddmm(x[0]))
+        elif r[0] == x[0]:
+            groups[("GODZINY", label(x), f"{WEEKDAYS_FULL[day(x[0]).weekday()]} {hm(r[1])}–{hm(r[2])} → {hm(x[1])}–{hm(x[2])}"
+                    + (f" · {extra}" if extra else ""))].append(ddmm(x[0]))
+        else:
+            groups[("PRZENIESIONE", label(x), f"{slot(r)} → {slot(x)}" + (f" · {extra}" if extra else ""))].append(
+                f"{ddmm(r[0])} → {ddmm(x[0])}")
+    for r in removed:
+        groups[("ODWOŁANE", label(r), slot(r))].append(ddmm(r[0]))
+    for x in added:
+        groups[("NOWE", label(x), slot(x))].append(ddmm(x[0]))
+    order = ["PRZENIESIONE", "GODZINY", "ZMIANA", "NOWE", "ODWOŁANE"]
+    return [{"kind": k, "subject": s, "what": w, "dates": dates}
+            for (k, s, w), dates in sorted(groups.items(), key=lambda g: (order.index(g[0][0]), g[0][1], g[0][2]))]
+
+
+def render(data, meta, history):
+    page = (ROOT / "template.html").read_text()
+    for k, v in {"__DATA__": data, "__META__": meta, "__HISTORY__": history}.items():
+        page = page.replace(k, json.dumps(v, ensure_ascii=False))
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text('<!doctype html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n'
+                   '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                   + page.replace("<div class=\"wrap\">", "</head>\n<body>\n<div class=\"wrap\">", 1)
+                   + "\n</body>\n</html>\n")
+
+
 def main():
     force = "--force" in sys.argv
     meta = json.loads(META.read_text()) if META.exists() else {}
-    if "--offline" not in sys.argv:
+    history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    old = json.loads(SCHEDULE.read_text()) if SCHEDULE.exists() else None
+    if "--offline" in sys.argv:
+        data = parse(XLSX)
+    else:
         url = find_latest_url()
         blob = http_get(url)
         sha = hashlib.sha256(blob).hexdigest()
         if sha == meta.get("sha256") and not force:
             print("Bez zmian:", url)
             return
-        XLSX.parent.mkdir(exist_ok=True)
-        XLSX.write_bytes(blob)
-        meta = {"url": url, "file": urllib.parse.unquote(url.rsplit("/", 1)[-1]), "sha256": sha,
-                "downloaded": dt.date.today().isoformat()}
-    data = parse(XLSX)
-    version = file_date(meta.get("file", ""))
-    meta["version"] = version.strftime("%d.%m.%Y") if version != dt.date.min else "?"
+        data = parse(io.BytesIO(blob))  # najpierw parsowanie – przy błędzie nic nie nadpisujemy
+        if sha != meta.get("sha256"):
+            meta = {"url": url, "file": urllib.parse.unquote(url.rsplit("/", 1)[-1]), "sha256": sha,
+                    "downloaded": dt.date.today().isoformat()}
+            version = file_date(meta["file"])
+            meta["version"] = version.strftime("%d.%m.%Y") if version != dt.date.min else "?"
+            history.insert(0, {"date": meta["downloaded"], "version": meta["version"], "url": url,
+                               "first": old is None, "changes": diff(old, data) if old else []})
+            XLSX.parent.mkdir(exist_ok=True)
+            XLSX.write_bytes(blob)
     META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
-    page = (ROOT / "template.html").read_text()
-    page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace(
-        "__META__", json.dumps(meta, ensure_ascii=False))
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text('<!doctype html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n'
-                   '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-                   + page.replace("<div class=\"wrap\">", "</head>\n<body>\n<div class=\"wrap\">", 1)
-                   + "\n</body>\n</html>\n")
+    HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n")
+    SCHEDULE.write_text(json.dumps(data, ensure_ascii=False) + "\n")
+    render(data, meta, history)
     print(f"Zbudowano {OUT.relative_to(ROOT)} z {meta.get('file')} ({len(data)} tygodni)")
+    if history and history[0]["date"] == meta.get("downloaded"):
+        for c in history[0]["changes"]:
+            print(f"  {c['kind']}: {c['subject']} – {c['what']} [{', '.join(c['dates'])}]")
 
 
 if __name__ == "__main__":
