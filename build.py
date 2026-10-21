@@ -11,6 +11,8 @@ import io
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -31,9 +33,17 @@ OUT = ROOT / "docs" / "index.html"
 UA = {"User-Agent": "Mozilla/5.0 (plan-grupa4 updater)"}
 
 
-def http_get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return r.read()
+def http_get(url, attempts=4):
+    # The UMB server occasionally times out – retry with growing delays
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if i == attempts - 1:
+                raise
+            print(f"Retry {i + 1}/{attempts - 1} for {url}: {e}", file=sys.stderr)
+            time.sleep(30 * (i + 1))
 
 
 def file_date(name):
@@ -235,8 +245,13 @@ def main():
         ws = openpyxl.load_workbook(XLSX).active
         data = parse(ws)
     else:
-        url = find_latest_url()
-        blob = http_get(url)
+        try:
+            url = find_latest_url()
+            blob = http_get(url)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            # Server unreachable: keep the current page, the next scheduled run will try again
+            print(f"::warning::UMB site unreachable, skipping update: {e}")
+            return
         sha = hashlib.sha256(blob).hexdigest()
         if sha == meta.get("sha256") and not force:
             print("Bez zmian:", url)
