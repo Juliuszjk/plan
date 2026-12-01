@@ -1,173 +1,262 @@
 <title>Plan zajęć – grupa 4</title>
 <meta name="description" content="Plan zajęć grupy 4 – I rok lekarski niestacjonarny UMB, zima 2026/2027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: kolumny Pn–Pt, oś czasu 15-min z liniami godzinowymi, bloki pozycjonowane absolutnie */
+/* Layout: columns Mon–Fri on a time axis (hour lines), events positioned absolutely; agenda list below 720px */
 :root{
-  --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2433; --muted:#667085; --line:#e3e6ec; --line-soft:#f0f2f5;
-  --head:#3b4466; --head-ink:#ffffff; --accent:#3b5bdb;
-  --w-bg:#fff6d6; --w-bd:#e2c35b;      /* wykład */
-  --c-bg:#ffffff; --c-bd:#b9c0cc;      /* ćwiczenia */
-  --s-bg:#e7f0ff; --s-bd:#7ea3e6;      /* seminarium */
-  --x-bg:#ffe8e6; --x-bd:#d9534f;      /* kolokwium */
-  --off-bg:#eceef2; --today:#eef2ff; --ok:#2b8a3e; --warn:#a86b00; --mv:#6741d9;
-  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#18181b; --muted:#6b6b72; --faint:#a3a3a9; --line:#e6e5e1; --line-soft:#f1f0ed;
+  --accent:#3451d1; --accent-soft:#eef1fd; --today:#fafbff; --now:#e5484d;
+  --w-bg:#fcf3dd; --w-bar:#d9a21b; --w-ink:#6a4b00;   /* lecture */
+  --c-bg:#f0f2f5; --c-bar:#8a96a8; --c-ink:#2c3644;   /* class */
+  --s-bg:#edeffd; --s-bar:#5c6fe0; --s-ink:#2b3990;   /* seminar */
+  --x-bg:#fdecec; --x-bar:#d93f3f; --x-ink:#8c1c1c;   /* test */
+  --o-bg:#f3f1ec; --o-bar:#b3ada0; --o-ink:#4a463e;   /* other */
+  --ok:#2f8a4a; --warn:#b26a00; --mv:#7048d6;
+  --shadow:0 1px 2px rgba(20,20,30,.04),0 1px 1px rgba(20,20,30,.03);
+  --f-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12151c; --panel:#1a1e27; --ink:#e6e9f0; --muted:#98a1b3; --line:#2c3240; --line-soft:#212632;
-  --head:#2b3352; --head-ink:#e6e9f0; --accent:#8da2fb;
-  --w-bg:#3a3218; --w-bd:#a88a2c; --c-bg:#222734; --c-bd:#4a5265; --s-bg:#1c2b47; --s-bd:#4f74b8;
-  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; --ok:#69db7c; --warn:#f0b43c; --mv:#b197fc; color-scheme:dark}}
+  --bg:#111113; --panel:#18181b; --ink:#ececef; --muted:#9b9ba3; --faint:#62626a; --line:#2a2a30; --line-soft:#1f1f24;
+  --accent:#8b9dfa; --accent-soft:#1e2340; --today:#1a1b22; --now:#ff6369;
+  --w-bg:#30270f; --w-bar:#e0b13f; --w-ink:#f2dca2;
+  --c-bg:#20242c; --c-bar:#7c8aa0; --c-ink:#d5dbe5;
+  --s-bg:#1d2240; --s-bar:#8796f2; --s-ink:#cfd5fb;
+  --x-bg:#3a1919; --x-bar:#f06a6a; --x-ink:#f8c6c6;
+  --o-bg:#24221e; --o-bar:#7d776b; --o-ink:#ddd8cd;
+  --ok:#5fd07e; --warn:#f0b43c; --mv:#b29cfb; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#12151c; --panel:#1a1e27; --ink:#e6e9f0; --muted:#98a1b3; --line:#2c3240; --line-soft:#212632;
-  --head:#2b3352; --head-ink:#e6e9f0; --accent:#8da2fb;
-  --w-bg:#3a3218; --w-bd:#a88a2c; --c-bg:#222734; --c-bd:#4a5265; --s-bg:#1c2b47; --s-bd:#4f74b8;
-  --x-bg:#43201f; --x-bd:#e0716d; --off-bg:#20242e; --today:#1d2440; --ok:#69db7c; --warn:#f0b43c; --mv:#b197fc; color-scheme:dark}
+  --bg:#111113; --panel:#18181b; --ink:#ececef; --muted:#9b9ba3; --faint:#62626a; --line:#2a2a30; --line-soft:#1f1f24;
+  --accent:#8b9dfa; --accent-soft:#1e2340; --today:#1a1b22; --now:#ff6369;
+  --w-bg:#30270f; --w-bar:#e0b13f; --w-ink:#f2dca2;
+  --c-bg:#20242c; --c-bar:#7c8aa0; --c-ink:#d5dbe5;
+  --s-bg:#1d2240; --s-bar:#8796f2; --s-ink:#cfd5fb;
+  --x-bg:#3a1919; --x-bar:#f06a6a; --x-ink:#f8c6c6;
+  --o-bg:#24221e; --o-bar:#7d776b; --o-ink:#ddd8cd;
+  --ok:#5fd07e; --warn:#f0b43c; --mv:#b29cfb; --shadow:none; color-scheme:dark}
 html{color-scheme:light}
-body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:20px 40px;display:flex;flex-direction:column;gap:14px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-h1{margin:0;font-size:1.35rem;font-weight:700;text-wrap:balance}
-.sub{color:var(--muted);font-size:.85rem;margin-top:2px}
-.sub a{color:var(--accent)}
-.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
-.nav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-.nav button:disabled{opacity:.4;cursor:default}
-.nav button:focus-visible,.weeks button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wk{font-weight:700;min-width:15ch;text-align:center;font-variant-numeric:tabular-nums}
-.wk small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
-.weeks{display:flex;gap:4px;flex-wrap:wrap}
-.weeks button{font:600 .75rem var(--f-mono);width:30px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
-.weeks button.on{background:var(--head);border-color:var(--head);color:var(--head-ink)}
-.weeks button.now:not(.on){border-color:var(--accent);color:var(--accent)}
-.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.grid{display:grid;grid-template-columns:52px repeat(5,minmax(118px,1fr));min-width:660px}
-.dh{background:var(--head);color:var(--head-ink);text-align:center;padding:8px 4px;font-weight:600;border-left:1px solid rgba(255,255,255,.15)}
-.dh small{display:block;font:400 .72rem var(--f-mono);opacity:.75}
-.dh.today{box-shadow:inset 0 -3px 0 var(--accent)}
-.corner{background:var(--head)}
-.times{position:relative;background:var(--bg);border-right:1px solid var(--line)}
-.times span{position:absolute;right:6px;font:.72rem var(--f-mono);color:var(--muted);transform:translateY(-50%)}
-.col{position:relative;border-left:1px solid var(--line);
-  background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour)),
-                   repeating-linear-gradient(to bottom,var(--line-soft) 0 1px,transparent 1px var(--q));}
-.col.today{background-color:var(--today)}
-.ev{position:absolute;left:4px;right:4px;border:1px solid var(--c-bd);background:var(--c-bg);border-radius:4px;padding:3px 6px;overflow:hidden;display:flex;flex-direction:column;gap:1px;line-height:1.2}
-.ev.W{background:var(--w-bg);border-color:var(--w-bd)}
-.ev.S{background:var(--s-bg);border-color:var(--s-bd)}
-.ev.X{background:var(--x-bg);border-color:var(--x-bd);border-width:2px}
-.ev.off{background:repeating-linear-gradient(135deg,var(--off-bg) 0 8px,transparent 8px 16px);border-style:dashed;border-color:var(--c-bd);align-items:center;justify-content:center;text-align:center;color:var(--muted)}
-.ev .meta{font:.66rem var(--f-mono);color:var(--muted);display:flex;gap:4px;flex-wrap:wrap}
-.ev .tag{font-weight:600;letter-spacing:.03em}
-.ev .name{font-weight:600;font-size:.8rem;text-align:center;margin:auto 0;text-wrap:balance}
-.ev .room{font-size:.7rem;color:var(--muted);text-align:center}
-.ev.short .name{margin:0;text-align:left;font-size:.72rem}
-.ev.short .room{display:none}
-.pill{font:600 .6rem var(--f-mono);padding:0 4px;border-radius:3px;border:1px solid currentColor;letter-spacing:.04em}
-.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.8rem}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid;vertical-align:-3px;margin-right:5px}
-.empty{grid-column:2/-1;padding:40px;text-align:center;color:var(--muted)}
-.changes{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:14px}
-.changes h2{margin:0;font-size:1.05rem}
-.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.hist>li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.hh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.hh b{font:600 .9rem var(--f-mono);font-variant-numeric:tabular-nums}
-.hh span,.hh a{font-size:.82rem;color:var(--muted)}
-.hh a{color:var(--accent)}
-.cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.cl li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
-.cl .k{font:600 .62rem var(--f-mono);letter-spacing:.05em;padding:1px 6px;border-radius:3px;border:1px solid currentColor;text-align:center;width:15ch;box-sizing:border-box}
-.cl .k.PRZENIESIONE{color:var(--mv)} .cl .k.GODZINY{color:var(--warn)} .cl .k.ZMIANA{color:var(--accent)}
-.cl .k.NOWE{color:var(--ok)} .cl .k.ODWOŁANE{color:var(--x-bd)}
-.cl .d{grid-column:2;font:.72rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
-.none{color:var(--muted);font-size:.85rem}
-.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line)}
-.tabs button{font:600 .9rem var(--f-body);background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:8px 14px;cursor:pointer;margin-bottom:-1px}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.tabs button:hover{color:var(--ink)}
-.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
-.tab{display:flex;flex-direction:column;gap:14px}
-.subj-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.subj{border-collapse:collapse;width:100%;font-size:.85rem}
-.subj th{background:var(--head);color:var(--head-ink);font-weight:600;font-size:.75rem;padding:8px 8px;text-align:center;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 16px 48px;display:flex;flex-direction:column;gap:20px}
+
+/* header */
+.eyebrow{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.01em}
+h1{margin:4px 0 0;font-size:1.9rem;line-height:1.15;font-weight:650;letter-spacing:-.025em}
+h1 span{color:var(--faint);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tabs{display:inline-flex;padding:3px;gap:2px;background:var(--line-soft);border:1px solid var(--line);border-radius:10px}
+.tabs button{border:0;background:none;color:var(--muted);font-weight:550;font-size:.88rem;padding:6px 14px;border-radius:7px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;gap:6px}
+.ib{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;color:var(--ink)}
+.ib svg{width:16px;height:16px}
+.ib:hover:not(:disabled),.today-btn:hover{border-color:var(--faint)}
+.ib:disabled{opacity:.35;cursor:default}
+.wk{min-width:13.5ch;text-align:center;font-weight:600;font-size:.92rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.wk small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.today-btn{height:34px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-weight:550;font-size:.85rem;cursor:pointer;margin-left:4px}
+
+/* week strip */
+.weeks{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(46px,1fr);gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.weeks::-webkit-scrollbar{display:none}
+.weeks button{position:relative;border:0;background:none;border-radius:8px;padding:6px 0 7px;cursor:pointer;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
+.weeks button b{font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums}
+.weeks button small{font:400 .66rem var(--f-mono);color:var(--faint)}
+.weeks button:hover{background:var(--line-soft);color:var(--ink)}
+.weeks button.on{background:var(--ink);color:var(--bg)}
+.weeks button.on small{color:inherit;opacity:.65}
+.weeks button.now::after{content:"";position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* week grid */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.scroller{overflow-x:auto}
+.grid{display:grid;min-width:680px}
+.corner{border-bottom:1px solid var(--line)}
+.dh{padding:12px 10px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line-soft);display:flex;align-items:baseline;gap:8px}
+.dh span{font-size:.75rem;font-weight:550;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dh b{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dh b small{font-size:.75rem;font-weight:400;color:var(--faint)}
+.dh.today span{color:var(--accent)}
+.dh.today b{color:var(--accent)}
+.times{position:relative}
+.times span{position:absolute;right:10px;font:400 .7rem var(--f-mono);color:var(--faint);transform:translateY(-50%)}
+.col{position:relative;border-left:1px solid var(--line-soft);
+  background-image:repeating-linear-gradient(to bottom,var(--line-soft) 0 1px,transparent 1px var(--hour))}
+.col.today{background-color:var(--today)}
+.nowline{position:absolute;left:0;right:0;height:0;border-top:1.5px solid var(--now);z-index:3;pointer-events:none}
+.nowline::before{content:"";position:absolute;left:-4px;top:-4.75px;width:8px;height:8px;border-radius:50%;background:var(--now)}
+.ev{position:absolute;left:4px;right:5px;padding:5px 8px 5px 10px;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;gap:2px;line-height:1.25;
+  background:var(--bg-t,var(--c-bg));color:var(--ink-t,var(--c-ink))}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bar-t,var(--c-bar))}
+.W{--bg-t:var(--w-bg);--bar-t:var(--w-bar);--ink-t:var(--w-ink)}
+.C{--bg-t:var(--c-bg);--bar-t:var(--c-bar);--ink-t:var(--c-ink)}
+.S{--bg-t:var(--s-bg);--bar-t:var(--s-bar);--ink-t:var(--s-ink)}
+.X{--bg-t:var(--x-bg);--bar-t:var(--x-bar);--ink-t:var(--x-ink)}
+.O{--bg-t:var(--o-bg);--bar-t:var(--o-bar);--ink-t:var(--o-ink)}
+.ev .name{font-weight:600;font-size:.82rem;letter-spacing:-.005em;text-wrap:pretty}
+.ev .when{font:500 .7rem var(--f-mono);opacity:.75;font-variant-numeric:tabular-nums}
+.ev .room{font-size:.72rem;opacity:.8;text-wrap:pretty}
+.ev .badges{margin-top:auto;padding-top:2px}
+.ev.short{flex-direction:row;align-items:baseline;gap:6px;padding-block:2px}
+.ev.short .name{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:2}
+.ev.short .room,.ev.short .badges{display:none}
+.ev.mid .room,.ev.mid .badges{display:none}
+.ev.mid .name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev.mid .when{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.off,.ag-ev.off{background:repeating-linear-gradient(135deg,var(--line-soft) 0 6px,transparent 6px 12px);color:var(--muted);align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line)}
+.ev.off::before,.ag-ev.off::before{display:none}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.b{font-size:.62rem;font-weight:600;letter-spacing:.02em;padding:1px 6px;border-radius:99px;background:rgba(128,128,128,.16);background:color-mix(in srgb,currentColor 12%,transparent);white-space:nowrap}
+.b.x{background:var(--x-bar);color:#fff}
+.empty{grid-column:2/-1;padding:48px;text-align:center;color:var(--muted)}
+
+/* agenda (mobile) */
+.agenda{display:none;flex-direction:column;gap:10px}
+.ag-day{padding:14px 14px 12px}
+.ag-day h3{margin:0 0 10px;display:flex;align-items:baseline;gap:8px;font-size:.95rem;font-weight:600}
+.ag-day h3 small{font-size:.8rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.ag-day h3 em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:99px}
+.ag-day.today{border-color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.ag-list{display:flex;flex-direction:column;gap:6px}
+.ag-ev{position:relative;display:grid;grid-template-columns:46px 1fr;gap:10px;padding:8px 10px 8px 12px;border-radius:8px;background:var(--bg-t,var(--c-bg));color:var(--ink-t,var(--c-ink))}
+.ag-ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:8px 0 0 8px;background:var(--bar-t,var(--c-bar))}
+.ag-ev.off{display:block;padding:10px}
+.ag-t{font:500 .75rem var(--f-mono);font-variant-numeric:tabular-nums;line-height:1.35}
+.ag-t span{display:block;opacity:.6}
+.ag-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ag-b .name{font-weight:600;font-size:.88rem;line-height:1.3}
+.ag-b .room{font-size:.76rem;opacity:.8}
+.ag-b .badges{margin-top:3px}
+.ag-none{margin:0;color:var(--faint);font-size:.82rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.8rem}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--bar-t)}
+
+/* history */
+.section{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+h2{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+.hist{list-style:none;margin:0;padding:0}
+.hist>li{display:grid;grid-template-columns:110px 1fr;gap:4px 20px;padding:16px 18px;border-top:1px solid var(--line-soft)}
+.hist>li:first-child{border-top:0}
+.hd{font-weight:600;font-variant-numeric:tabular-nums;font-size:.88rem}
+.hb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hh{font-size:.84rem;color:var(--muted)}
+.cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cl li{display:grid;grid-template-columns:128px 1fr;gap:1px 12px;font-size:.86rem}
+.cl .k{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;color:var(--kc);white-space:nowrap}
+.cl .k::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.cl .d{grid-column:2;font:400 .74rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+.none{color:var(--muted);font-size:.85rem}
+
+/* subjects */
+.subj{border-collapse:collapse;width:100%;font-size:.86rem}
+.subj th{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:14px 10px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.subj th:first-child{padding-left:18px}
 .subj th:first-child,.subj th:last-child{text-align:left}
-.subj td{border-top:1px solid var(--line);padding:9px 8px;vertical-align:top}
-.subj td.n{text-align:center;font:500 .85rem var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
-.subj td.n.z{color:var(--line)}
-.subj td.tot{font-weight:700}
+.subj td{border-top:1px solid var(--line-soft);padding:12px 10px;vertical-align:top}
+.subj tbody tr:first-child td{border-top:0}
+.subj td:first-child{padding-left:18px}
+.subj td:last-child{padding-right:18px}
+.subj td.n{text-align:center;font:400 .84rem var(--f-mono);font-variant-numeric:tabular-nums}
+.subj td.n.z{color:var(--faint)}
+.subj td.tot{font-weight:600}
 .subj .nm{font-weight:600}
 .subj .nt,.subj .ad{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
-.subj .ad a{color:var(--accent)}
-.subj tfoot td{font-weight:700;background:var(--bg)}
+.subj tfoot td{font-weight:600;border-top:1px solid var(--line);background:var(--line-soft)}
+.subj tfoot td:first-child{border-bottom-left-radius:14px}
+.subj tfoot td:last-child{border-bottom-right-radius:14px}
 .subj .lbl{display:none}
 .subj-note{color:var(--muted);font-size:.8rem}
-@media (max-width:700px){
+footer{margin-top:16px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer b{font-weight:600;color:var(--ink)}
+
+@media (max-width:720px){
+  .wrap{padding-top:28px;gap:16px}
+  h1{font-size:1.55rem}
+  .bar{flex-direction:column;align-items:stretch}
+  .tabs{align-self:flex-start}
+  .nav{justify-content:space-between}
+  .wk{flex:1}
+  .grid-card{display:none}
+  .agenda{display:flex}
+  .hist>li{grid-template-columns:1fr;padding:14px}
+  .cl li{grid-template-columns:1fr}
+  .cl .d{grid-column:1}
   .subj thead{display:none}
   .subj,.subj tbody,.subj tfoot,.subj tr,.subj td{display:block}
-  .subj tr{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px}
-  .subj td{border:0;padding:0}
+  .subj tr{border-top:1px solid var(--line-soft);padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 6px}
+  .subj tbody tr:first-child{border-top:0}
+  .subj td,.subj td:first-child,.subj td:last-child{border:0;padding:0}
   .subj td:first-child,.subj td:last-child{flex:1 0 100%}
-  .subj td.n{font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+  .subj td.n{font-size:.74rem;background:var(--line-soft);border-radius:6px;padding:2px 7px}
   .subj td.n.z{display:none}
   .subj .lbl{display:inline;color:var(--muted);font-family:var(--f-body);margin-right:4px}
-  .subj tfoot tr{background:var(--bg)}
+  .subj tfoot tr{border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+  .subj tfoot td{background:none}
   .subj tfoot td:last-child{display:none}
 }
-@media (prefers-reduced-motion:no-preference){.ev{transition:transform .12s}.ev:hover{transform:scale(1.015);z-index:2}}
 </style>
 
 <div class="wrap">
   <header>
-    <div>
-      <h1>Plan zajęć · grupa 4</h1>
-      <div class="sub">I rok lekarski niestacjonarny · zajęcia wspólne + grupa 4</div>
-      <div class="sub" id="src"></div>
+    <div class="eyebrow">UMB · I rok lekarski niestacjonarny · zima 2026/2027</div>
+    <h1>Plan zajęć <span>grupa 4</span></h1>
+  </header>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-plan" aria-controls="tab-plan" aria-selected="true">Plan tygodnia</button>
+      <button role="tab" id="t-przedmioty" aria-controls="tab-przedmioty" aria-selected="false">Przedmioty</button>
     </div>
     <div class="nav">
-      <button id="prev" aria-label="Poprzedni tydzień">←</button>
+      <button class="ib" id="prev" aria-label="Poprzedni tydzień"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
       <div class="wk" id="wkLabel"></div>
-      <button id="next" aria-label="Następny tydzień">→</button>
-      <button id="todayBtn">Dziś</button>
+      <button class="ib" id="next" aria-label="Następny tydzień"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <button class="today-btn" id="todayBtn">Dziś</button>
     </div>
-  </header>
-  <div class="tabs" role="tablist">
-    <button role="tab" id="t-plan" aria-controls="tab-plan" aria-selected="true">Plan tygodnia</button>
-    <button role="tab" id="t-przedmioty" aria-controls="tab-przedmioty" aria-selected="false">Przedmioty</button>
   </div>
-  <section class="tab" id="tab-plan" role="tabpanel" aria-labelledby="t-plan">
-  <div class="weeks" id="weeks" aria-label="Wybór tygodnia"></div>
-  <div class="scroller"><div class="grid" id="grid"></div></div>
-  <div class="legend">
-    <span><i style="background:var(--w-bg);border-color:var(--w-bd)"></i>Wykład</span>
-    <span><i style="background:var(--c-bg);border-color:var(--c-bd)"></i>Ćwiczenia</span>
-    <span><i style="background:var(--s-bg);border-color:var(--s-bd)"></i>Seminarium</span>
-    <span><i style="background:var(--x-bg);border-color:var(--x-bd)"></i>Kolokwium</span>
-    <span><span class="pill">WSP</span> wspólne dla całego roku</span>
-  </div>
-  <section class="changes" aria-labelledby="hTitle">
-    <h2 id="hTitle">Historia zmian</h2>
-    <ol class="hist" id="hist"></ol>
-  </section>
+  <section class="tab" id="tab-plan" role="tabpanel" aria-labelledby="t-plan" style="display:flex;flex-direction:column;gap:16px">
+    <div class="weeks" id="weeks" aria-label="Wybór tygodnia"></div>
+    <div class="card grid-card"><div class="scroller"><div class="grid" id="grid"></div></div></div>
+    <div class="agenda" id="agenda"></div>
+    <div class="legend">
+      <span><i class="W"></i>Wykład</span>
+      <span><i class="C"></i>Ćwiczenia</span>
+      <span><i class="S"></i>Seminarium</span>
+      <span><i class="X"></i>Kolokwium</span>
+      <span><span class="b">Wspólne</span>dla całego roku</span>
+    </div>
+    <section class="section" aria-labelledby="hTitle">
+      <h2 id="hTitle">Historia zmian</h2>
+      <ol class="hist card" id="hist"></ol>
+    </section>
   </section>
   <section class="tab" id="tab-przedmioty" role="tabpanel" aria-labelledby="t-przedmioty" hidden>
-    <div class="subj-wrap"><table class="subj" id="subj"></table></div>
-    <div class="subj-note">Liczba godzin w semestrze dla całego roku, wg tabeli z pliku uczelni. „Os. w grupie” to liczebność grupy ćwiczeniowej.</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card scroller"><table class="subj" id="subj"></table></div>
+      <div class="subj-note">Liczba godzin w semestrze dla całego roku, wg tabeli z pliku uczelni. „Os. w grupie” to liczebność grupy ćwiczeniowej.</div>
+    </div>
   </section>
+  <footer id="src"></footer>
 </div>
 
 <script>
 const DATA = __DATA__;
 const META = __META__;
-{const el=document.getElementById("src");const d=META.downloaded?META.downloaded.split("-").reverse().join(".") :"";el.innerHTML=`Wersja planu z uczelni: <b>${META.version||"?"}</b>${d?` · pobrano ${d}`:""}${META.url?` · <a href="${META.url}">oryginalny plik .xlsx</a>`:""}`;}
 const DAYS=["Poniedziałek","Wtorek","Środa","Czwartek","Piątek","Sobota","Niedziela"];
 const START=7*60+30, END=20*60, PX=1.25; // px na minutę
 const fmt=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+{const el=document.getElementById("src");const d=META.downloaded?META.downloaded.split("-").reverse().join(".") :"";el.innerHTML=`Wersja planu z uczelni: <b>${esc(META.version||"?")}</b>${d?` · pobrano ${d}`:""}${META.url?` · <a href="${esc(META.url)}">oryginalny plik .xlsx</a>`:""} · aktualizacja automatyczna 4× dziennie`;}
+const TYPE_NAME={W:"Wykład",C:"Ćwiczenia",S:"Seminarium"};
 
 function parse(e){
   let t=e.t, type="C", tag="ĆW";
@@ -183,13 +272,24 @@ function parse(e){
   t=t.replace(/\s*-\s*wykład/i,"");
   let room="";
   const rm=t.match(/\s*-\s*((?:Sala|sala|Abecadło).*)$/);
-  if(rm){room=rm[1];t=t.slice(0,rm.index)}
+  if(rm){room=rm[1].replace(/\s+-\s+/g," – ");t=t.slice(0,rm.index)}
   const off=/Dzień wolny/i.test(t);
-  return {name:t.trim(),room,type,tag,online,kol,off,s,e:en,common:e.common};
+  const kind=tag==="WF"?"WF":TYPE_NAME[type]||"";
+  return {name:t.trim(),room,type,tag,kind,online,kol,off,s,e:en,common:e.common};
 }
+const badges=e=>{
+  const b=[];
+  if(e.kol)b.push(`<span class="b x">Kolokwium</span>`);
+  if(e.online)b.push(`<span class="b">Online</span>`);
+  if(e.common)b.push(`<span class="b">Wspólne</span>`);
+  return b.length?`<div class="badges">${b.join("")}</div>`:"";
+};
+const evClass=e=>e.off?"off":e.kol?"X":e.type;
+const evTitle=e=>`${fmt(e.s)}–${fmt(e.e)} ${e.name}${e.room?" ("+e.room+")":""}${e.online?" · online":""}${e.common?" · wspólne":" · grupa 4"}`;
 
 const LAST=DATA[0].days.length-1;
-const todayISO=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`})();
+let todayISO=isoToday();
+function isoToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function currentWeek(){
   for(let i=0;i<DATA.length;i++){ if(DATA[i].days[LAST].date>=todayISO) return i; }
   return DATA.length-1;
@@ -199,48 +299,70 @@ let cur=currentWeek(); const nowWeek=cur;
 try{const s=localStorage.getItem("g4week");if(s!==null&&+s>=0&&+s<DATA.length)cur=+s}catch(e){}
 
 const weeksEl=document.getElementById("weeks");
-DATA.forEach((w,i)=>{const b=document.createElement("button");b.textContent=w.n;b.title=`Tydzień ${w.n}: ${plDate(w.days[0].date)}–${plDate(w.days[w.days.length-1].date)}`;b.onclick=()=>show(i);weeksEl.appendChild(b)});
+DATA.forEach((w,i)=>{const b=document.createElement("button");b.innerHTML=`<b>${w.n}</b><small>${plDate(w.days[0].date)}</small>`;b.title=`Tydzień ${w.n}: ${plDate(w.days[0].date)}–${plDate(w.days[w.days.length-1].date)}`;b.setAttribute("aria-label",b.title);b.onclick=()=>show(i);weeksEl.appendChild(b)});
+
+function placeNow(){
+  const el=document.querySelector(".nowline"); if(!el)return;
+  const d=new Date(), m=d.getHours()*60+d.getMinutes();
+  el.hidden=m<START||m>END; el.style.top=`${(m-START)*PX}px`;
+}
+setInterval(()=>{const t=isoToday();if(t!==todayISO){todayISO=t;show(cur)}else placeNow()},60000);
 
 function show(i){
   cur=i; try{localStorage.setItem("g4week",i)}catch(e){}
-  const w=DATA[i], H=(END-START)*PX;
-  document.getElementById("wkLabel").innerHTML=`Tydzień ${w.n}<small>${plDate(w.days[0].date)} – ${plDate(w.days[w.days.length-1].date)}.${w.days[w.days.length-1].date.slice(0,4)}</small>`;
+  const w=DATA[i], H=(END-START)*PX, last=w.days[w.days.length-1].date;
+  document.getElementById("wkLabel").innerHTML=`Tydzień ${w.n}<small>${plDate(w.days[0].date)} – ${plDate(last)}.${last.slice(0,4)}</small>`;
   document.getElementById("prev").disabled=i===0;
   document.getElementById("next").disabled=i===DATA.length-1;
-  [...weeksEl.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("now",j===nowWeek)});
+  [...weeksEl.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("now",j===nowWeek);if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+  const sel=weeksEl.children[i]; weeksEl.scrollLeft=sel.offsetLeft-weeksEl.clientWidth/2+sel.offsetWidth/2;
+
+  // grid
   const g=document.getElementById("grid");
-  g.style.gridTemplateColumns=`52px repeat(${w.days.length},minmax(118px,1fr))`; g.style.setProperty("--hour",`${60*PX}px`); g.style.setProperty("--q",`${15*PX}px`);
+  g.style.gridTemplateColumns=`56px repeat(${w.days.length},minmax(120px,1fr))`; g.style.setProperty("--hour",`${60*PX}px`);
   let h=`<div class="corner"></div>`;
-  w.days.forEach((d,k)=>h+=`<div class="dh${d.date===todayISO?" today":""}">${DAYS[k]}<small>${plDate(d.date)}</small></div>`);
+  w.days.forEach((d,k)=>{const [dd,mm]=plDate(d.date).split(".");h+=`<div class="dh${d.date===todayISO?" today":""}"><span>${DAYS[k].slice(0,3)}</span><b>${dd}<small>.${mm}</small></b></div>`});
   let t=`<div class="times" style="height:${H}px">`;
   for(let m=8*60;m<END;m+=60) t+=`<span style="top:${(m-START)*PX}px">${fmt(m)}</span>`;
   h+=t+`</div>`;
   w.days.forEach(d=>{
-    let c=`<div class="col${d.date===todayISO?" today":""}" style="height:${H}px;background-position:0 ${30*PX}px,0 0">`;
+    const today=d.date===todayISO;
+    let c=`<div class="col${today?" today":""}" style="height:${H}px;background-position:0 ${30*PX}px">${today?`<div class="nowline" hidden></div>`:""}`;
     d.ev.map(parse).forEach(e=>{
-      const top=(Math.max(e.s,START)-START)*PX, ht=(Math.min(e.e,END)-Math.max(e.s,START))*PX-2;
-      const cls=["ev",e.off?"off":e.kol?"X":e.type, ht<44?"short":""].join(" ");
-      const title=`${fmt(e.s)}–${fmt(e.e)} ${e.name}${e.room?" ("+e.room+")":""}${e.online?" · ONLINE":""}${e.common?" · wspólne":" · grupa 4"}`;
-      if(e.off){c+=`<div class="${cls}" style="top:${top}px;height:${ht}px" title="${esc(title)}"><span class="name">${esc(e.name)}</span></div>`;return}
-      c+=`<div class="${cls}" style="top:${top}px;height:${ht}px" title="${esc(title)}">
-        <div class="meta"><span>${fmt(e.s)}–${fmt(e.e)}</span>${e.tag?`<span class="tag">${e.tag}</span>`:""}${e.online?`<span class="pill">ONLINE</span>`:""}${e.kol?`<span class="pill">KOLOKWIUM</span>`:""}${e.common?`<span class="pill">WSP</span>`:""}</div>
-        <div class="name">${esc(e.name)}</div>${e.room?`<div class="room">${esc(e.room)}</div>`:""}</div>`;
+      const top=(Math.max(e.s,START)-START)*PX+1, ht=(Math.min(e.e,END)-Math.max(e.s,START))*PX-3;
+      const size=ht<44?" short":ht<84?" mid":"";
+      const attrs=`class="ev ${evClass(e)}${size}" style="top:${top}px;height:${ht}px" title="${esc(evTitle(e))}"`;
+      if(e.off){c+=`<div ${attrs}><span class="name">${esc(e.name)}</span></div>`;return}
+      c+=`<div ${attrs}><div class="name">${esc(e.name)}</div><div class="when">${fmt(e.s)}–${fmt(e.e)}${size?`${e.online?" · online":""}${e.room&&size===" mid"?` · ${esc(e.room)}`:""}`:e.kind?` · ${e.kind}`:""}</div>${e.room?`<div class="room">${esc(e.room)}</div>`:""}${badges(e)}</div>`;
     });
     c+=`</div>`; h+=c;
   });
   if(w.days.every(d=>!d.ev.length)) h+=`<div class="empty">Brak zajęć dla grupy 4 w tym tygodniu</div>`;
   g.innerHTML=h;
+  placeNow();
+
+  // agenda
+  document.getElementById("agenda").innerHTML=w.days.map((d,k)=>{
+    const today=d.date===todayISO, evs=d.ev.map(parse);
+    const list=evs.length?`<div class="ag-list">${evs.map(e=>e.off
+      ?`<div class="ag-ev off">${esc(e.name)}</div>`
+      :`<div class="ag-ev ${evClass(e)}"><div class="ag-t">${fmt(e.s)}<span>${fmt(e.e)}</span></div><div class="ag-b"><div class="name">${esc(e.name)}</div><div class="room">${[e.kind,e.room].filter(Boolean).map(esc).join(" · ")}</div>${badges(e)}</div></div>`).join("")}</div>`
+      :`<p class="ag-none">Brak zajęć</p>`;
+    return `<section class="card ag-day${today?" today":""}"><h3>${DAYS[k]}<small>${plDate(d.date)}</small>${today?"<em>dziś</em>":""}</h3>${list}</section>`;
+  }).join("");
 }
+
 const HISTORY = __HISTORY__;
 {
   const pl=iso=>iso.split("-").reverse().join(".");
+  const KIND={PRZENIESIONE:["Przeniesione","var(--mv)"],GODZINY:["Zmiana godzin","var(--warn)"],ZMIANA:["Zmiana szczegółów","var(--accent)"],NOWE:["Nowe","var(--ok)"],"ODWOŁANE":["Odwołane","var(--x-bar)"]};
   document.getElementById("hist").innerHTML = HISTORY.length ? HISTORY.map(h=>{
-    const head=`<div class="hh"><b>${pl(h.date)}</b><span>${h.first?"pierwsza wersja planu na stronie":"aktualizacja planu"} · wersja z ${esc(h.version)}</span><a href="${esc(h.url)}">oryginał (.xlsx)</a></div>`;
+    const head=`<div class="hh">${h.first?"Pierwsza wersja planu na stronie":"Aktualizacja planu"} · wersja z ${esc(h.version)} · <a href="${esc(h.url)}">oryginał .xlsx</a></div>`;
     const body = h.first ? "" : h.changes.length
-      ? `<ul class="cl">${h.changes.map(c=>`<li><span class="k ${c.kind}">${c.kind}</span><span><b>${esc(c.subject)}</b> · ${esc(c.what)}</span><span class="d">${c.dates.map(esc).join(", ")}</span></li>`).join("")}</ul>`
+      ? `<ul class="cl">${h.changes.map(c=>{const [lab,col]=KIND[c.kind]||[c.kind,"var(--muted)"];return `<li><span class="k" style="--kc:${col}">${esc(lab)}</span><span><b>${esc(c.subject)}</b> · ${esc(c.what)}</span><span class="d">${c.dates.map(esc).join(", ")}</span></li>`}).join("")}</ul>`
       : `<div class="none">Nowa wersja pliku, ale bez zmian dla grupy 4 i zajęć wspólnych.</div>`;
-    return `<li>${head}${body}</li>`;
-  }).join("") : `<li class="none">Brak zapisanych zmian.</li>`;
+    return `<li><div class="hd">${pl(h.date)}</div><div class="hb">${head}${body}</div></li>`;
+  }).join("") : `<li><div class="none">Brak zapisanych zmian.</div></li>`;
 }
 {
   const S=META.subjects||[], cols=["W","W-online","Ćw","S","S-online"];
@@ -260,6 +382,7 @@ function tab(name){
     document.getElementById("t-"+t).setAttribute("aria-selected", t===name);
   }
   document.querySelector(".nav").hidden = name!=="plan";
+  if(name==="plan") show(cur);
   try{history.replaceState(null,"",name==="plan"?location.pathname:"#przedmioty")}catch(e){}
 }
 document.getElementById("t-plan").onclick=()=>tab("plan");
